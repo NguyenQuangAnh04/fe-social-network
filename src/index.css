@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "@fontsource/inter";
+/* Dòng này sẽ tải file font Inter */
+
+html {
+    font-family: 'Inter', sans-serif;
+}
+/* body {
+
+    background-color: #efeef4;
+} */
+
+
+.hide-scrollbar::-webkit-scrollbar{
+    display: none;
+}
+
+.hide-scrollbar{
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.display-chat {
+    display: flex;
+    flex-direction: column-reverse;
+    overflow-y: auto;
+    height: 100%;
+}
