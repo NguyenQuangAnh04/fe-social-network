@@ -5,7 +5,7 @@ const CreatePost = ({ refreshPosts }) => {
   const [showModalCreatePost, setShowModalCreatePost] = useState(false);
 
   return (
-    <div className="bg-white w-[780px] mt-4 rounded-xl">
+    <div className="bg-white  w-[780px] mt-4 rounded-xl">
       <div className="flex gap-3  py-4 items-center">
         <img
           className="w-10 h-10 rounded-full object-cover"

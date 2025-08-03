@@ -22,7 +22,7 @@ const Profile = () => {
 
   const [isFollowing, setIsFollowing] = useState(false);
   const { data: profileData = [] } = useQuery({
-    queryKey: ["profile"],
+    queryKey: ["profile", name],
     queryFn: async () => {
       if (isOwnProfile) {
         setIsActiveCreatPost(true);
@@ -34,7 +34,7 @@ const Profile = () => {
         return await getUsername(name);
       }
     },
-    enabled: !!name && !!currentUser.username,
+    enabled: !!name ,
     staleTime: 2 * 60 * 1000,
   });
   const posts =
@@ -104,13 +104,13 @@ const Profile = () => {
       <div className="flex justify-center items-center mt-20 ">
         <div className="flex gap-6 justify-between items-center">
           <img
-            className="w-40 h-40 rounded-full object-cover"
+            className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full object-cover"
             src="https://i.pinimg.com/474x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg"
             alt="User Avatar"
           />
           <div>
             {login ? (
-              <div className="flex justify-between gap-4 items-center">
+              <div className="flex flex-col sm:flex-row justify-between gap-4 items-center">
                 {renderFollowButton()}
                 {isFollowing && (
                   <button
@@ -131,34 +131,33 @@ const Profile = () => {
             ) : (
               ""
             )}
-            <div className="flex gap-5 mt-3">
+            <div className="flex  gap-5 mt-3">
               <div className="flex gap-3">
                 <p className="font-semibold">{posts?.length}</p>
                 <span className="text-gray-500">posts</span>
               </div>
-              <div className="flex gap-3">
+              {/* <div className="flex gap-3">
                 <p className="font-semibold">4,396</p>
                 <span className="text-gray-500">following</span>
               </div>
               <div className="flex gap-3">
                 <p className="font-semibold">4,434</p>
                 <span className="text-gray-500">follower</span>
-              </div>
+              </div> */}
             </div>
-
             <div className="mt-2">
               <p>{infoUser.fullName}</p>
             </div>
           </div>
         </div>
       </div>
-      <div className=" mx-auto mt-10 px-4">
+      <div className=" mx-auto mt-10 px-4 max-w-[780px] w-full">
         {isActiveCreatPost && (
           <div className="flex justify-center">
             <CreatePost />
           </div>
         )}
-        <div className="w-[780px] max-w-[780px] ">
+        <div className="w-full sm:w-[780px] max-w-[780px] ">
           {posts.length > 0 ? (
             posts.map((item, index) => (
               <PostCard

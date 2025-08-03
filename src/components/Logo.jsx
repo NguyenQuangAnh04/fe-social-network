@@ -1,11 +1,9 @@
-const Logo = ({ hiddenSearch}) => {
+const Logo = () => {
   return (
     <div>
-      {hiddenSearch && (
-        <div className="text-black text-sm sm:text-xl md:text-2xl font-semibold py-2">
-          <a href="/">NQA Social</a>
-        </div>
-      )}
+      <div className="text-black text-sm hidden sm:block md:text-2xl font-semibold py-2">
+        <a href="/">NQA Social</a>
+      </div>
     </div>
   );
 };

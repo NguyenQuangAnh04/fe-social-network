@@ -45,7 +45,7 @@ const Feed = () => {
           {/* <div className="flex justify-center">
             <Stories />
           </div> */}
-          <div className="flex justify-center mt-20">
+          <div className="flex justify-center mt-20 ">
             <CreatePost />
           </div>
           <div className="flex flex-col items-center">

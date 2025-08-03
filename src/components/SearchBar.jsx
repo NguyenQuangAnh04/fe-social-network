@@ -2,7 +2,7 @@ import { faSearch } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { findByName } from "../api/friendService";
+import { findByName } from "../api/userService";
 
 const SearchBar = () => {
   const [query, setQuery] = useState("");
@@ -22,7 +22,7 @@ const SearchBar = () => {
       console.error(err.message);
     }
   };
-
+  console.log(search)
   // const slugify = (str) => {
   //   return str
   //     .toLowerCase()
@@ -54,7 +54,7 @@ const SearchBar = () => {
     <div>
       <div className="relative max-w-[500px]">
         <input
-          className="w-auto md:w-[500px] max-w-[500px] bg-[#efeef4] rounded-3xl py-2 px-7 pl-15 focus:ring-0 focus:outline-none"
+          className="w-full md:w-[500px] max-w-[500px] bg-[#efeef4] rounded-3xl py-2 px-7 pl-15 focus:ring-0 focus:outline-none"
           type="text"
           placeholder="Search for creators, inspirations, and project"
           value={query}

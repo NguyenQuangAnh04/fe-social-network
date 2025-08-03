@@ -22,7 +22,7 @@ const PostCard = ({
   const [showModal, setShowModal] = useState(false);
   const { currentUser } = useAuth();
   return (
-    <div className="flex flex-col w-full  max-w-[780px] max-h-[620px] h-full bg-white mt-4  border-b border-gray-200 ">
+    <div className="flex flex-col w-full shadow rounded mb-2 p-2  max-w-[780px] max-h-[620px] h-full bg-white mt-4  border-b border-gray-200 ">
       <div className="flex justify-between">
         <div className="flex gap-2 p-3 items-center">
           <img
@@ -53,9 +53,9 @@ const PostCard = ({
 
         <div className="flex justify-between items-center">
           <p className="text-sm md:text-[15px]">{post.content}</p>
-          <button className="text-2xl cursor-pointer">
+          {/* <button className="text-2xl cursor-pointer">
             <FontAwesomeIcon icon={faBookmark} className="text-xl" />
-          </button>
+          </button> */}
         </div>
         <ul className="flex gap-3 ">
           <li className="text-2xl cursor-pointer">

@@ -6,11 +6,7 @@ import { findALLComment } from "../api/commentService";
 import useComment from "../hooks/useComment";
 import CommentItem from "./CommentItem";
 
-const CommentModal = ({
-  post,
-  onClose,
-  currentUser,
-}) => {
+const CommentModal = ({ post, onClose, currentUser }) => {
   const [commentContent, setCommentContent] = useState("");
   const [replyContent, setReplyContent] = useState("");
   const [parentId, setParentId] = useState(null);
@@ -106,8 +102,13 @@ const CommentModal = ({
   );
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-2">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose}></div>
+      <div className="absolute inset-0  bg-black/50"></div>
+
       <div className="relative bg-white max-w-[1200px] w-full h-full flex flex-col overflow-y-auto rounded shadow-lg">
+        <div className="absolute right-2 text-xl" onClick={onClose}>
+          X
+        </div>
+
         <div className="flex flex-1 overflow-y-auto">
           {post.image_url?.length > 0 && (
             <div className="flex-[7] bg-black flex items-center justify-center">

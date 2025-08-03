@@ -33,7 +33,7 @@ const Form = () => {
   };
 
   return (
-    <div className=" px-10 py-20  border-2 border-gray-100 rounded-3xl">
+    <div className=" px-10 py-20  border-2 border-gray-100 rounded-3xl ">
       <div className="bg-white">
         <h1 className="text-5xl font-semibold">Welcome Back</h1>
         <p className="font-me text-lg text-gray-500 mt-4 ">

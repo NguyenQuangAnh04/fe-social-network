@@ -96,7 +96,7 @@ const UserMenu = ({ hiddenSearch, setHiddenSearch }) => {
             openShowMobile ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="flex justify-between items-center p-4 border-b">
+          <div className="flex justify-between items-center p-4 border-b ml-2">
             <h2>Menu</h2>
             <button
               onClick={toogleMenyMobile}
@@ -108,10 +108,13 @@ const UserMenu = ({ hiddenSearch, setHiddenSearch }) => {
           <div>
             <ul className="space-y-4">
               <li className="text-xl font-medium text-gray-800 p-2 hover:bg-gray-100 cursor-pointer rounded">
-                Home
+                <a href="/">Home</a>
               </li>
-              <li className="text-xl font-medium text-gray-800 p-2 hover:bg-gray-100 cursor-pointer rounded">
-                Settings
+              <li
+                onClick={() => handlegetInforUser()}
+                className="text-xl font-medium text-gray-800 p-2 hover:bg-gray-100 cursor-pointer rounded"
+              >
+                Profile
               </li>
               <li
                 className="text-xl font-medium text-gray-800 p-2 hover:bg-gray-100 cursor-pointer rounded"

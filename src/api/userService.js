@@ -42,4 +42,23 @@ const getInforUser = () => {
 const finishProfile = (fullName) => {
   return api.post("/complete-profile", { fullName: fullName });
 };
-export { finishProfile, getInforUser, login, logout, register, verifyOTP };
+
+const findByName = async (name) => {
+  return await axios.get("http://localhost:8080/api/searchByName", {
+    params: { name: name },
+  });
+};
+
+const findAll = () => {
+  return api.get("");
+}
+export {
+  findByName,
+  finishProfile,
+  getInforUser,
+  login,
+  logout,
+  register,
+  verifyOTP,
+  findAll,
+};

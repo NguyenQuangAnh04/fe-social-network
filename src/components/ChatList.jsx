@@ -2,18 +2,18 @@ import { useState } from "react";
 import SearchMessage from "./SearchMessage";
 
 const ChatList = ({ message, activeChat, setActiveChat }) => {
-  const [showListMessage, setShowListMessage] = useState(true); 
-
-  console.log(message)
+  const [showListMessage, setShowListMessage] = useState(true);
   return (
-    <div className="border-r border-gray-200 w-120 flex flex-col overflow-y-auto relative ">
-      <h1 className="font-bold text-2xl mb-3 px-4 py-4">Message</h1>
+    <div className="border-r border-gray-200 w-auto sm:w-120 flex flex-col overflow-y-auto relative ">
+      <h1 className="font-bold hidden sm:block text-2xl mb-3 px-4 py-4">
+        Message
+      </h1>
       <SearchMessage
         message={message}
         setShowListMessage={setShowListMessage}
         setActive={setActiveChat}
       />
-
+      <button className="absolute right-2"> </button>
       {showListMessage &&
         message.map((item, index) => (
           <div
@@ -27,7 +27,7 @@ const ChatList = ({ message, activeChat, setActiveChat }) => {
           >
             <div className="flex items-center gap-4 p-4">
               <img
-                className="hidden sm:block h-10 w-10 rounded-full"
+                className=" h-10 w-10 rounded-full"
                 src="https://i.pinimg.com/474x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg"
                 alt=""
               />

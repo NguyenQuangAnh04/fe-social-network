@@ -17,8 +17,8 @@ const Sidebar = ({ collapsed, setCollapsed, setShowRightSidebar }) => {
   const menuItems = [
     { label: "Home", icon: HiOutlineHome },
     { label: "Messages", icon: HiOutlineMail },
-    { label: "Bookmarks", icon: HiOutlineBookmark },
-    { label: "Theme", icon: HiOutlineColorSwatch },
+    // { label: "Bookmarks", icon: HiOutlineBookmark },
+    // { label: "Theme", icon: HiOutlineColorSwatch },
   ];
   const handleItemClick = (item, index) => {
     setActiveIndex(index);
@@ -56,7 +56,7 @@ const Sidebar = ({ collapsed, setCollapsed, setShowRightSidebar }) => {
     getInforUser();
   }, []);
   return (
-    <div className="flex flex-col w-full h-screen overflow-auto bg-white border-r border-gray-200">
+    <div className="hidden sm:flex  flex-col w-full h-screen overflow-auto bg-white border-r border-gray-200">
       <div className="bg-white flex gap-2  py-4 rounded-xl w-full pl-4 items-center ">
         <img
           className="h-10 w-10 rounded-full"
